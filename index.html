@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--? Responsive Mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--? Description SEO & Accessiblity -->
+    <meta name="description" content="What's For Dinner To Day" />
+    <!--? Title of Page -->
+    <title>What's For Dinner - JS</title>
+    <!--? Favicon -->
+    <link rel="icon" href="images/imgi_1_favicon.png" type="favicon" />
+    <!--? Font Awesome -->
+    <link rel="stylesheet" href="CSS/all.min.css" />
+    <!--? Bootstrap CSS -->
+    <link rel="stylesheet" href="CSS/bootstrap.min.css" />
+    <!--? Main Style Sheet -->
+    <link rel="stylesheet" href="CSS/style.css" />
+    <!--? Media Query -->
+    <link rel="stylesheet" href="CSS/media.css" />
+  </head>
+
+  <!-- Scroll Spy -->
+  <body
+    class="bg-white"
+    data-bs-spy="scroll"
+    data-bs-target="#nav"
+    data-bs-offset="70"
+  >
+    <!-- Header -->
+    <header>
+      <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container d-flex justify-content-center">
+          <div
+            class="logo d-flex align-items-center column-gap-3 fs-4 fw-semibold me-5"
+          >
+            <div
+              class="f-logo p-4 text-light d-flex align-items-center justify-content-center rounded-circle"
+              id="logoIcon"
+            >
+              <i class="fa-solid fa-utensils fs-5"></i>
+            </div>
+            <div class="logo-text">
+              <h1 class="p-0 m-0">What's For Dinner</h1>
+              <p class="p-0 m-0">Your daily meal inspiration</p>
+            </div>
+          </div>
+          <button
+            class="navbar-toggler border-0"
+            id="navToggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i class="fa-solid fa-bars" id="togglerIcon"></i>
+          </button>
+          <div
+            class="collapse navbar-collapse mt-3 mt-md-0"
+            id="navbarSupportedContent"
+          >
+            <ul
+              class="d-md-flex items align-items-center gap-3 m-0 ms-auto"
+              id="navList"
+            >
+              <li class="item-1">
+                <span class="icon-span fs-5"
+                  ><i class="fa-solid fa-bookmark"></i
+                ></span>
+                <span class="text-span span2-style">Saved Recipes</span>
+              </li>
+              <li class="item-1">
+                <span class="icon-span fs-5"
+                  ><i class="fa-solid fa-clock-rotate-left"></i
+                ></span>
+                <span class="text-span span2-style">Recent</span>
+              </li>
+              <li class="item-1">
+                <span class="icon-span fs-5"
+                  ><i class="fa-solid fa-gear"></i
+                ></span>
+                <span class="text-span fs-6">Settings</span>
+              </li>
+              <li class="item-2">
+                <span class="icon-img rounded-circle">
+                  <img
+                    class="rounded-circle"
+                    src="images/imgi_1_avatar-4.jpg"
+                    alt="avatar"
+                  />
+                </span>
+                <span class="text-span">Profile</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- main -->
+    <main class="my-5 min-vh-100">
+      <div class="container bg-light">
+        <div
+          style="
+            box-shadow: 12px 14px 15px 0px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+          "
+          class="row"
+        >
+          <!-- left side -->
+          <div class="col-12 col-lg-5 ps-0 rounded-start-3 position-relative">
+            <div class="h-100">
+              <img
+                id="recipeImg"
+                style="
+                  border-top-left-radius: 8px;
+                  border-bottom-left-radius: 8px;
+                "
+                src="./images/IMG-20251129-WA0020.jpg"
+                class="w-100 h-100 object-fit-cover"
+                alt=""
+              />
+            </div>
+
+            <div
+              class="p-2 position-absolute bg-light text-dark border-1 rounded-4"
+              style="top: 10px; left: 25px; border-radius: 15px"
+            >
+              <i class="fa-solid text-warning fa-star"></i>
+              <span id="recipeRating">4.5 (367 reviews)</span>
+            </div>
+
+            <div
+              class="p-3 w-75 rounded-3 bg-light d-flex justify-content-around position-absolute"
+              style="bottom: 10px; left: 55px"
+            >
+              <div
+                class="d-flex flex-column justify-content-center align-items-center"
+              >
+                <i class="fa-solid fs-5 text-warning fa-clock"></i>
+                <span class="text-muted">Prep Time</span>
+                <span id="prepTime" class="fw-bold">15 min</span>
+              </div>
+              <div
+                class="d-flex flex-column justify-content-center align-items-center"
+              >
+                <i class="fa-solid fs-5 text-danger fa-fire-burner"></i>
+                <span class="text-muted">cook Time</span>
+                <span id="cookTime" class="fw-bold">15 min</span>
+              </div>
+              <div
+                class="d-flex flex-column justify-content-center align-items-center"
+              >
+                <i class="fa-solid fs-5 text-primary fa-people-group"></i>
+                <span class="text-muted">Servings</span>
+                <span id="servings" class="fw-bold">15 min</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- right side -->
+          <div class="col-lg-7 col-12 pt-2 pb-5">
+            <!-- head -->
+            <div class="d-flex justify-content-between align-items-center">
+              <!-- left inner -->
+              <div class="d-flex flex-column justify-content-center gap-2">
+                <div>
+                  <span id="recipeLevel" class="tag">Intermediate</span>
+                  <span id="recipeCategory" class="tag">Asian</span>
+                </div>
+                <h3 id="recipeTitle" class="fw-bold">Lemon Cake</h3>
+                <p id="recipeDesc" class="text-muted">
+                  Soft lemon cake with tangy glaze
+                </p>
+              </div>
+              <!-- right inner -->
+              <div class="d-flex gap-2 ms-auto">
+                <span class="p-3 rounded-3" style="background-color: #ffd7a8"
+                  ><i style="color: #f54a00" class="fa-solid fa-bookmark"></i
+                ></span>
+                <span class="p-3 rounded" style="background-color: #ffd7a8"
+                  ><i style="color: #f54a00" class="fa-solid fa-share-nodes"></i
+                ></span>
+              </div>
+            </div>
+            <!-- warning -->
+            <div
+              id="recipeAlert"
+              style="
+                border-left: 5px solid red;
+                border-radius: 10px;
+                background-color: #fef2f2;
+              "
+              class="p-3 d-flex align-items-center gap-3"
+            >
+              <div>
+                <i
+                  class="fa-solid fs-3 text-danger fa-triangle-exclamation"
+                ></i>
+              </div>
+              <div class="d-flex flex-column">
+                <span id="alertTitle" class="fw-bold" style="color: #9f0712"
+                  >Extended Preparation Time</span
+                >
+                <span id="alertDesc" class="text-danger"
+                  >This recipe requires more than 45 minutes to prepare. Plan
+                  accordingly!</span
+                >
+              </div>
+            </div>
+
+            <!-- Navs&Tabs -->
+            <div class="d-flex border-bottom pb-3">
+              <div
+                class="mt-4 mx-auto container-fluid"
+                style="box-sizing: border-box"
+              >
+                <ul
+                  style="border-bottom: 3px solid #eff0f3"
+                  class="nav nav-tabs justify-content-center pb-3 mb-3"
+                  id="pills-tab"
+                  role="tablist"
+                >
+                  <!-- ingredients -->
+                  <li class="nav-item" role="presentation">
+                    <button
+                      class="nav-link active"
+                      id="pills-ingredients-tab"
+                      data-bs-toggle="pill"
+                      data-bs-target="#pills-ingredients"
+                      type="button"
+                      role="tab"
+                      aria-controls="pills-ingredients"
+                      aria-selected="true"
+                    >
+                      <i class="fa-solid fa-list-check"></i>
+                      ingredients
+                    </button>
+                  </li>
+                  <!-- Instructions -->
+                  <li class="nav-item" role="presentation">
+                    <button
+                      class="nav-link"
+                      id="pills-Instructions-tab"
+                      data-bs-toggle="pill"
+                      data-bs-target="#pills-Instructions"
+                      type="button"
+                      role="tab"
+                      aria-controls="pills-Instructions"
+                      aria-selected="false"
+                    >
+                      <i class="fa-solid fa-book-open"></i>
+
+                      Instructions
+                    </button>
+                  </li>
+                  <!-- Nutrition -->
+                  <li class="nav-item" role="presentation">
+                    <button
+                      class="nav-link"
+                      id="pills-Nutrition-tab"
+                      data-bs-toggle="pill"
+                      data-bs-target="#pills-Nutrition"
+                      type="button"
+                      role="tab"
+                      aria-controls="pills-Nutrition"
+                      aria-selected="false"
+                    >
+                      <i class="fa-solid fa-chart-pie"></i>
+                      Nutrition
+                    </button>
+                  </li>
+                  <!-- Chef`s Tips -->
+                  <li class="nav-item" role="presentation">
+                    <button
+                      class="nav-link"
+                      id="pills-Tips-tab"
+                      data-bs-toggle="pill"
+                      data-bs-target="#pills-Tips"
+                      type="button"
+                      role="tab"
+                      aria-controls="pills-Tips"
+                      aria-selected="false"
+                    >
+                      <i class="fa-solid fa-lightbulb"></i>
+                      Chef`s Tips
+                    </button>
+                  </li>
+                </ul>
+
+                <div class="tab-content" id="pills-tabContent">
+                  <!-- ingredients -->
+                  <div
+                    class="tab-pane fade show active"
+                    id="pills-ingredients"
+                    role="tabpanel"
+                    aria-labelledby="pills-ingredients-tab"
+                    tabindex="0"
+                  >
+                    <div class="p-2" style="background-color: #fffaec">
+                      <ol
+                        id="ingredientsList"
+                        class="ingredients rounded-3"
+                      ></ol>
+                    </div>
+                  </div>
+                  <!-- Instructions -->
+                  <div
+                    class="tab-pane fade"
+                    id="pills-Instructions"
+                    role="tabpanel"
+                    aria-labelledby="pills-Instructions-tab"
+                    tabindex="0"
+                  >
+                    <div class="p-2" style="background-color: #fffaec">
+                      <ol
+                        id="instructionsList"
+                        class="Instructions ingredients rounded-3 text-muted gy-5"
+                      >
+                        <li>Boil spaghetti until al dente.</li>
+                        <li>Sauté onion and garlic in olive oil.</li>
+                        <li>Add minced beef and cook until browned.</li>
+                        <li>Add tomato sauce and simmer 30 minutes.</li>
+                        <li>Serve sauce over spaghetti, garnish with basil.</li>
+                      </ol>
+                    </div>
+                  </div>
+
+                  <!-- Nutrition -->
+                  <div
+                    class="tab-pane fade"
+                    id="pills-Nutrition"
+                    role="tabpanel"
+                    aria-labelledby="pills-Nutrition-tab"
+                    tabindex="0"
+                  >
+                    <div id="nutritionData" class="row align-items-center g-3">
+                      <!-- Card -->
+                      <div
+                        style="background-color: #f9fafb"
+                        class="col-md-6 col-sm-12 rounded-3 p-2 d-flex justify-content-between align-items-center"
+                      >
+                        <div class="d-flex align-items-center">
+                          <span
+                            style="background-color: #ffedd4"
+                            class="p-2 rounded-3"
+                            ><i
+                              style="color: #f54a00"
+                              class="fa-solid fa-fire"
+                            ></i
+                          ></span>
+                          <p
+                            style="font-size: 14px"
+                            class="mb-0 text-muted ms-2"
+                          >
+                            Calories
+                          </p>
+                        </div>
+                        <span
+                          id="Calories"
+                          class="mb-0 ms-2"
+                          style="font-size: 18px; font-weight: 500"
+                          >540 kcal</span
+                        >
+                      </div>
+                      <!-- Card -->
+                      <div
+                        style="background-color: #f9fafb"
+                        class="col-md-6 col-sm-12 rounded-3 p-2 d-flex justify-content-between align-items-center"
+                      >
+                        <div class="d-flex align-items-center">
+                          <span class="p-2 bg-primary-subtle rounded-3"
+                            ><i class="fa-solid text-primary fa-dumbbell"></i
+                          ></span>
+                          <p
+                            style="font-size: 14px"
+                            class="mb-0 text-muted ms-2"
+                          >
+                            Protein
+                          </p>
+                        </div>
+                        <span
+                          id="Protein"
+                          class="mb-0 ms-2"
+                          style="font-size: 18px; font-weight: 500"
+                          >32g</span
+                        >
+                      </div>
+                      <!-- Card -->
+                      <div
+                        style="background-color: #f9fafb"
+                        class="col-md-6 col-sm-12 rounded-3 p-2 d-flex justify-content-between align-items-center"
+                      >
+                        <div class="d-flex align-items-center">
+                          <span
+                            style="background-color: #fef9c2"
+                            class="p-2 rounded-3"
+                            ><i
+                              style="color: #d08700"
+                              class="fa-solid fa-wheat-awn"
+                            ></i
+                          ></span>
+                          <p
+                            style="font-size: 14px"
+                            class="mb-0 text-muted ms-2"
+                          >
+                            Carbohydrates
+                          </p>
+                        </div>
+                        <span
+                          id="Carbohydrates"
+                          class="mb-0 ms-2"
+                          style="font-size: 18px; font-weight: 500"
+                          >62g</span
+                        >
+                      </div>
+                      <!-- Card -->
+                      <div
+                        style="background-color: #f9fafb"
+                        class="col-md-6 col-sm-12 rounded-3 p-2 d-flex justify-content-between align-items-center"
+                      >
+                        <div class="d-flex align-items-center">
+                          <span class="p-2 bg-danger-subtle rounded-3"
+                            ><i class="fa-solid text-danger fa-droplet"></i
+                          ></span>
+                          <p
+                            style="font-size: 14px"
+                            class="mb-0 text-muted ms-2"
+                          >
+                            fat
+                          </p>
+                        </div>
+                        <span
+                          id="fat"
+                          class="mb-0 ms-2"
+                          style="font-size: 18px; font-weight: 500"
+                          >16g</span
+                        >
+                      </div>
+                      <!-- Card -->
+                      <div
+                        style="background-color: #f9fafb"
+                        class="col-md-6 col-sm-12 rounded-3 p-2 d-flex justify-content-between align-items-center"
+                      >
+                        <div class="d-flex align-items-center">
+                          <span class="p-2 bg-success-subtle rounded-3"
+                            ><i class="fa-solid text-success fa-leaf"></i
+                          ></span>
+                          <p
+                            style="font-size: 14px"
+                            class="mb-0 text-muted ms-2"
+                          >
+                            fiber
+                          </p>
+                        </div>
+                        <span
+                          id="fiber"
+                          class="mb-0 ms-2"
+                          style="font-size: 18px; font-weight: 500"
+                          >4g</span
+                        >
+                      </div>
+                      <!-- Card -->
+                      <div
+                        style="background-color: #f9fafb"
+                        class="col-md-6 col-sm-12 rounded-3 p-2 d-flex justify-content-between align-items-center"
+                      >
+                        <div class="d-flex align-items-center">
+                          <span
+                            style="background-color: #fce7f3"
+                            class="p-2 rounded-3"
+                            ><i
+                              style="color: #e60076"
+                              class="fa-solid fa-cube"
+                            ></i
+                          ></span>
+                          <p
+                            style="font-size: 14px"
+                            class="mb-0 text-muted ms-2"
+                          >
+                            sodium
+                          </p>
+                        </div>
+                        <span
+                          id="sodium"
+                          class="mb-0 ms-2"
+                          style="font-size: 18px; font-weight: 500"
+                          >1120 mg</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tips -->
+                  <div
+                    class="tab-pane fade"
+                    id="pills-Tips"
+                    role="tabpanel"
+                    aria-labelledby="pills-Tips-tab"
+                    tabindex="0"
+                  >
+                    <!-- content for tips -->
+                    <div class="d-flex flex-column gap-4">
+                      <!--  -->
+                      <div
+                        style="
+                          border-left: 5px solid #ffba03;
+                          border-radius: 10px;
+                          background-color: #fffbeb;
+                        "
+                        class="p-3 d-flex align-items-center gap-3"
+                      >
+                        <div>
+                          <i
+                            style="color: #e17100"
+                            class="fa-solid fs-3 fa-circle-check"
+                          ></i>
+                        </div>
+                        <p id="tips" class="text-muted">
+                          Don't oversoak noodles or they'll be mushy
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="tryRecipe()" class="another mt-5">
+              <i class="fa-solid fa-arrows-rotate"></i>
+
+              Try Another Recipe
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="JS/bootstrap.bundle.min.js"></script>
+    <script src="JS/index.js"></script>
+  </body>
+</html>
